@@ -1,0 +1,12 @@
+/* /MainLayout.razor.rz.scp.css */
+.page[b-xek0fg7nue]
+{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+main[b-xek0fg7nue]
+{
+    flex: 1;
+}

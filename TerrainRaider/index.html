@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terrain Raider</title>
+    <base href="./" />
+    <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/app.css" rel="stylesheet" />
+    <link href="TerrainRaider_Web.styles.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <header class="site-bar">
+        <a href="../">← Ballorkep</a>
+        <span class="title">Terrain Raider</span>
+    </header>
+
+    <div id="game-section">
+        <div id="app">
+            <div id="loading">
+                <div style="text-align:center;">
+                    <div>Loading Terrain Raider…</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="docs" id="how-to-play">
+        <h1>How to Play</h1>
+        <p class="lede">
+            How far can you invade the enemy terrain?
+        </p>
+
+        <div class="panel">
+            <h2 style="margin-top:0;">The mission</h2>
+            <p>
+                Pilot your ship through hostile mountain ranges, caves, meteor storms and
+                fortified cities. Destroy enemies, manage your fuel, and push as far as you can.
+            </p>
+        </div>
+
+        <h2>Controls</h2>
+        <ul>
+            <li><strong>WASD</strong> / arrow keys — move</li>
+            <li><strong>SPACE</strong> — fire</li>
+            <li><strong>ENTER</strong> — drop bomb</li>
+            <li><strong>P</strong> — pause</li>
+            <li><strong>M</strong> — toggle sound</li>
+        </ul>
+
+        <h2>Tips</h2>
+        <ul>
+            <li>Fuel tanks restore fuel; fuel boosts also give a temporary speed increase.</li>
+            <li>Mystery parachutes award bonus points and weapon boosts.</li>
+            <li>Destroy the mission target to clear a zone and continue your run.</li>
+        </ul>
+
+        <h2>Scoring</h2>
+        <ul>
+            <li>Survival and destroyed enemies add to your score.</li>
+            <li>High scores are saved in this browser.</li>
+        </ul>
+
+        <p>
+            Scroll back up to keep playing, or return to the forge:
+        </p>
+        <a class="home-link" href="../">← Back to Ballorkep</a>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; Derek N Mason · Terrain Raider</p>
+        <p><a href="../">Ballorkep</a></p>
+    </footer>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">x</a>
+    </div>
+
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <script type="module">
+        import { BrotliDecode } from './js/decode.min.js';
+        window.BrotliDecode = BrotliDecode;
+        var enableBrotliDecompression = false;
+        Blazor.start({
+            loadBootResource: function (type, name, defaultUri, integrity)
+            {
+                if (enableBrotliDecompression === true && type !== 'dotnetjs' && location.hostname !== 'localhost')
+                {
+                    return (async function()
+                    {
+                        const response = await fetch(defaultUri + '.br', { cache: 'no-cache' });
+                        if (!response.ok)
+                            throw new Error(response.statusText);
+                        const originalResponseBuffer = await response.arrayBuffer();
+                        const originalResponseArray = new Int8Array(originalResponseBuffer);
+                        const contentType = (type === 'dotnetwasm')
+                                          ? 'application/wasm'
+                                          : 'application/octet-stream';
+                        const decompressedResponseArray = BrotliDecode(originalResponseArray);
+                        return new Response(decompressedResponseArray,
+                                            { headers: { 'content-type': contentType }
+                                   });
+                    })();
+                }
+            }
+        });
+    </script>
+
+    <script src="_content/nkast.Wasm.JSInterop/js/JSObject.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Window.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Document.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Navigator.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Gamepad.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Media.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.XHR/js/XHR.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Canvas/js/Canvas.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Canvas/js/CanvasGLContext.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Audio/js/Audio.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.XR/js/XR.10.0.3.js"></script>
+
+    <script>
+        function tickJS()
+        {
+            window.theInstance.invokeMethod('TickDotNet');
+            window.requestAnimationFrame(tickJS);
+        }
+
+        window.initRenderJS = (instance) =>
+        {
+            window.theInstance = instance;
+
+            var canvas = document.getElementById('theCanvas');
+            var holder = document.getElementById('canvasHolder');
+            var syncCanvasSize = () =>
+            {
+                canvas.width = holder.clientWidth;
+                canvas.height = holder.clientHeight;
+                canvas.style.width = '100%';
+                canvas.style.height = '100%';
+                canvas.style.transform = '';
+            };
+            syncCanvasSize();
+            window.addEventListener("resize", syncCanvasSize);
+            canvas.addEventListener("contextmenu", e => e.preventDefault());
+
+            window.requestAnimationFrame(tickJS);
+        };
+
+        window.addEventListener("keydown", function(event)
+        {
+            var canvas = document.getElementById('theCanvas');
+            if (!canvas) return;
+            var active = document.activeElement;
+            var playing = active === document.body || active === document.documentElement ||
+                          active === canvas || canvas.contains(active);
+            // Prevent page scroll from game keys (arrows, space, WASD).
+            if (playing && [32, 37, 38, 39, 40, 65, 68, 83, 87].indexOf(event.keyCode) > -1)
+                event.preventDefault();
+        });
+    </script>
+</body>
+
+</html>
