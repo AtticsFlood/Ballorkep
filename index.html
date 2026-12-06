@@ -140,6 +140,28 @@
             letter-spacing: 2px;
         }
 
+        .project-thumb {
+            display: block;
+            margin: 8px auto 18px;
+            max-width: 420px;
+            border: 1px solid #715332;
+            outline: 1px solid transparent;
+            outline-offset: 3px;
+            transition: outline-color 0.2s, border-color 0.2s;
+        }
+
+        .project-thumb img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .project-thumb:hover,
+        .project-thumb:focus-visible {
+            border-color: var(--gold);
+            outline-color: var(--bronze);
+        }
+
         .button {
             display: inline-block;
             margin-top: 15px;
@@ -241,6 +263,11 @@
 
                 <h3>Quest for the Golden etc...</h3>
 
+                <a class="project-thumb" href="./GoldenEtc/">
+                    <img src="images/stupid_adventures.jpg"
+                         alt="Quest for the Golden etc... title screen">
+                </a>
+
 				 <p>
 					Originally released in 1996, <em>Quest for the Golden etc...</em>
 					is a humorous text adventure that affectionately parodies
@@ -268,6 +295,12 @@
                 </div>
 
                 <h3>Pyramid Solitaire</h3>
+
+                <a class="project-thumb" href="./PyramidSolitaire/">
+                    <img src="images/pyramid_solitaire.jpg"
+                         alt="Pyramid Solitaire title screen"
+                         width="661" height="397">
+                </a>
 
                 <p>
                     A classic Pyramid Solitaire card game, originally written
