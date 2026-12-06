@@ -178,8 +178,7 @@
             syncCanvasSize();
             window.addEventListener("resize", syncCanvasSize);
             canvas.addEventListener("contextmenu", e => e.preventDefault());
-            // Only block wheel scrolling while the pointer is over the game canvas.
-            canvas.addEventListener("wheel", e => e.preventDefault(), { passive: false });
+            // Do not preventDefault on wheel — the page scrolls to the instructions below.
 
             window.requestAnimationFrame(tickJS);
         };
