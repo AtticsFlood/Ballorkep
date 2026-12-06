@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "PyramidSolitaire_Web",
   "resources": {
-    "hash": "sha256-/h4adeL8GHy287WmUSd3IUZUUhGi61hWzZgv66x85XI=",
+    "hash": "sha256-WImZ1wv23DjoPLFMu2o1k1nxOOsVA3Huq9R5CJWeHG8=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-Uc+HxggmSGuU1CkPjbVFhBiqRQ6cUsH1lnQ1keONjkE="
     },
@@ -18,8 +18,8 @@
     },
     "coreAssembly": {},
     "assembly": {
-      "Microsoft.AspNetCore.Components.wasm": "sha256-BAvJOmX25ScCGaHtknBGgtm5BeqQutBX+OH1V0avKZg=",
-      "Microsoft.AspNetCore.Components.Web.wasm": "sha256-Z7isNCWmkx0rWw31DyxbdL5+Hj12bJXb+TbPBZxyvrU=",
+      "Microsoft.AspNetCore.Components.wasm": "sha256-rCV7PzkdNSeyRzdQ72Znur439C7Aa7NFIjiqNPRq8KU=",
+      "Microsoft.AspNetCore.Components.Web.wasm": "sha256-SpM5Fd53VAHBDfwJSBnQXm/0SqO2bDXtV5Obx0zEu3g=",
       "Microsoft.AspNetCore.Components.WebAssembly.wasm": "sha256-nzOIa8hAQJo6/BzRJ81dXPTqtjhtGJUrpqJ929gfXNw=",
       "Microsoft.Extensions.Configuration.wasm": "sha256-M90r6whOKuSbSnP/gva3HW2Vrtl/wp4vdluJ2zCKmGE=",
       "Microsoft.Extensions.Configuration.Abstractions.wasm": "sha256-d2pfRrwBat0SJWJ8FgvBDrLRCPFpjFeoxjo598OLWcM=",
@@ -64,12 +64,12 @@
       "System.Runtime.InteropServices.JavaScript.wasm": "sha256-YJUTKwhWrj+B260KH88K6Lcc7Ui5VeNmiSrhGyjUtvQ=",
       "System.Runtime.Numerics.wasm": "sha256-iqD0ZGv/s/ewPXmKEfG+BFmfoijgNoBpQHx8SM229nQ=",
       "System.Runtime.Serialization.Primitives.wasm": "sha256-GhIDmvU8ruq2+6x821Mk5wLJGu8dYmRqdOFJHiCFXa0=",
-      "System.Runtime.wasm": "sha256-LgeAmZKWNbPegIyjOdpqJE5yMvohyQQi1FximHbmeXk=",
+      "System.Runtime.wasm": "sha256-QKBp3+2Ji4fLTxdJD8yWvqlUt9jacwubz7UALVEezs8=",
       "System.Text.Encodings.Web.wasm": "sha256-BkeNBw81eNHQHcGueMf6pdTYCnnN56nAtaGNTd42Hn0=",
       "System.Text.Json.wasm": "sha256-9s9/nMutJZfMuPJ/lAVcsBP7NdayR37Jse8QtjBxB5U=",
       "System.Text.RegularExpressions.wasm": "sha256-vF60kZbf21oq+dc1qq3HmRUVWmDaAZ9IND3G5R66B4Q=",
-      "System.Private.CoreLib.wasm": "sha256-scVlxulfDhJwteFNWbf7+vrJW05nRyLfvKeMnoIDo+4=",
-      "PyramidSolitaire_Web.wasm": "sha256-r0ecuWNkpmNGfrfwwFv8ca1SwKfNjFivZ1keGoRePmk="
+      "System.Private.CoreLib.wasm": "sha256-MZvUSnDcf7822B/ff7MCpeIm/RfyLnNcDaWnYjC4HfQ=",
+      "PyramidSolitaire_Web.wasm": "sha256-E32KpGX7VNsbo3tNFeVT4WIdUGvvYSERioJ9JDuX3CE="
     }
   },
   "cacheBootResources": true,
