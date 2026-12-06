@@ -71,7 +71,7 @@ html, body
     width: 100%;
     height: calc(100dvh - var(--site-bar-height));
     min-height: 420px;
-    background: #000;
+    background: #1848a0;
 }
 
 /* Blazor wraps Index in .page > main; those must fill the game section

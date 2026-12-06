@@ -64,6 +64,23 @@
             <li>High scores are saved in this browser.</li>
         </ul>
 
+        <h2>Windows download</h2>
+        <div class="panel">
+            <p>
+                Prefer a desktop install? Download the Windows edition of Terrain Raider (v1.0.0):
+            </p>
+            <p>
+                <a class="home-link"
+                   href="../downloads/TerrainRaiderV1.0.0.zip"
+                   download="TerrainRaiderV1.0.0.zip">
+                    Download for Windows (.zip)
+                </a>
+            </p>
+            <p>
+                Extract the zip file into a folder, then run <strong>TerrainRaider.exe</strong> to play.
+            </p>
+        </div>
+
         <p>
             Scroll back up to keep playing, or return to the forge:
         </p>
@@ -138,13 +155,19 @@
             var holder = document.getElementById('canvasHolder');
             var syncCanvasSize = () =>
             {
-                canvas.width = holder.clientWidth;
-                canvas.height = holder.clientHeight;
+                var w = Math.max(1, holder.clientWidth);
+                var h = Math.max(1, holder.clientHeight);
+                if (canvas.width !== w) canvas.width = w;
+                if (canvas.height !== h) canvas.height = h;
                 canvas.style.width = '100%';
                 canvas.style.height = '100%';
                 canvas.style.transform = '';
             };
             syncCanvasSize();
+            // Re-sync after layout settles (fonts/chrome can change holder size on first paint).
+            requestAnimationFrame(syncCanvasSize);
+            setTimeout(syncCanvasSize, 100);
+            setTimeout(syncCanvasSize, 500);
             window.addEventListener("resize", syncCanvasSize);
             canvas.addEventListener("contextmenu", e => e.preventDefault());
 
