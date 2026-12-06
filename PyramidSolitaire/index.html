@@ -1,9 +1,9 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en-GB">
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pyramid Solitaire</title>
     <base href="./" />
     <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet" />
@@ -13,14 +13,98 @@
 
 <body>
 
-    <div id="app">
-        <div id="loading" style="display: table-cell; margin: auto; width:100vw; height:100vh; vertical-align: middle; background: #ffcc10;">
-            <div style="display: block; margin: auto; width: 9em; color: white;font-family: 'Segoe UI', sans-serif;">
-                <div style="text-align: center; font-size: 0.85em;">Made with<br/><a href="https://github.com/kniEngine/kni"><img src="kni.png" border="0" alt="Kni"></a></div>
-                <div style="text-align: center; font-size: 1.8em;">loading&nbsp;<marquee style="width:0.9em; vertical-align: bottom;">.&nbsp;.&nbsp;.&nbsp;&nbsp;&nbsp;</marquee></div>
+    <header class="site-bar">
+        <a href="../">← Ballorkep</a>
+        <span class="title">Pyramid Solitaire</span>
+    </header>
+
+    <div id="game-section">
+        <div id="app">
+            <div id="loading">
+                <div style="text-align:center;">
+                    <div>Loading Pyramid Solitaire…</div>
+                </div>
             </div>
         </div>
     </div>
+
+    <main class="docs" id="how-to-play">
+        <h1>How to Play</h1>
+        <p class="lede">
+            Clear the pyramid by removing Kings and pairs of cards that add up to 13.
+        </p>
+
+        <div class="panel">
+            <h2 style="margin-top:0;">The goal</h2>
+            <p>
+                A 52-card deck is dealt into a seven-row pyramid. Only cards that are face up
+                and not covered by other cards can be played. Remove every card to clear the hand.
+            </p>
+        </div>
+
+        <h2>Card values</h2>
+        <ul>
+            <li>Ace = 1</li>
+            <li>2–10 = face value</li>
+            <li>Jack = 11</li>
+            <li>Queen = 12</li>
+            <li>King = 13</li>
+        </ul>
+
+        <h2>Making plays</h2>
+        <ul>
+            <li><strong>Kings</strong> can be removed on their own (they already equal 13).</li>
+            <li>Any other play needs <strong>two face-up cards that add up to 13</strong>
+                (for example Queen + Ace, Jack + 2, 10 + 3, and so on).</li>
+            <li>Click one available card, then a matching second card. They move to the play slots;
+                valid pairs are discarded, invalid pairs return.</li>
+            <li>Click the first card again (in the Card 1 slot) to send it back unused.</li>
+            <li>As pyramid cards are removed, newly exposed cards flip face up automatically.</li>
+        </ul>
+
+        <h2>Deck, stock and waste</h2>
+        <ul>
+            <li>Click the <strong>Deck</strong> to turn the next card onto the <strong>Stock</strong>.</li>
+            <li>The previous stock card (if any) moves to the <strong>Waste</strong> pile.</li>
+            <li>You may play the stock card or the top waste card as part of a pair or as a King.</li>
+            <li>You cannot pair two cards from the waste pile with each other.</li>
+        </ul>
+
+        <h2>Scoring</h2>
+        <ul>
+            <li>Removing a <strong>King</strong> scores <strong>1</strong> point.</li>
+            <li>Removing a valid <strong>pair</strong> scores <strong>2</strong> points.</li>
+            <li><strong>Score</strong> is for the current hand (out of 52 cards).</li>
+            <li><strong>Total Score</strong> accumulates across hands in the session and is used for the high-score table.</li>
+        </ul>
+
+        <h2>Credits</h2>
+        <ul>
+            <li>A new game starts with <strong>2 credits</strong> and an opening hand (no credit spent).</li>
+            <li>Each further <strong>Deal</strong> costs <strong>1 credit</strong>.</li>
+            <li>When you have no credits left, Deal becomes <strong>End Game</strong>.</li>
+            <li><strong>Bonus:</strong> reach 30 cards removed in a hand → <strong>+1 credit</strong>.</li>
+            <li><strong>Bonus:</strong> clear all 52 cards → <strong>+2 credits</strong>.</li>
+        </ul>
+
+        <h2>Controls</h2>
+        <ul>
+            <li><strong>Deal</strong> — spend a credit to reshuffle and deal a new pyramid (or end the game when credits run out).</li>
+            <li><strong>Undo</strong> — reverse the last move when available.</li>
+            <li><strong>Hint</strong> — briefly highlights a possible play (or the deck, if drawing is useful).</li>
+            <li><strong>Options</strong> — choose a card back and toggle sound. High scores are saved in this browser.</li>
+        </ul>
+
+        <p>
+            Scroll back up to keep playing, or return to the forge:
+        </p>
+        <a class="home-link" href="../">← Back to Ballorkep</a>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; Derek N Mason · Pyramid Solitaire</p>
+        <p><a href="../">Ballorkep</a></p>
+    </footer>
 
     <div id="blazor-error-ui">
         An unhandled error has occurred.
@@ -32,8 +116,6 @@
     <script type="module">
         import { BrotliDecode } from './js/decode.min.js';
         window.BrotliDecode = BrotliDecode;
-        // Set this to enable Brotli (.br) decompression on static webServers
-        // that don't support content compression and http://.
         var enableBrotliDecompression = false;
         Blazor.start({
             loadBootResource: function (type, name, defaultUri, integrity)
@@ -83,7 +165,6 @@
         {
             window.theInstance = instance;
 
-            // Fill the tab; the game letterboxes the 1100x660 layout in GL.
             var canvas = document.getElementById('theCanvas');
             var holder = document.getElementById('canvasHolder');
             var syncCanvasSize = () =>
@@ -96,26 +177,25 @@
             };
             syncCanvasSize();
             window.addEventListener("resize", syncCanvasSize);
-            // disable context menu on right click
             canvas.addEventListener("contextmenu", e => e.preventDefault());
+            // Only block wheel scrolling while the pointer is over the game canvas.
+            canvas.addEventListener("wheel", e => e.preventDefault(), { passive: false });
 
-            // begin game loop
             window.requestAnimationFrame(tickJS);
         };
 
         window.addEventListener("keydown", function(event)
         {
-            // Prevent Arrows Keys and Spacebar scrolling the outer page
-            // when running inside an iframe. e.g: itch.io embedding.
-            if ([32, 37, 38, 39, 40].indexOf(event.keyCode) > -1)
+            // Keep arrow keys / space from scrolling the page while playing,
+            // but allow normal page use when focus is outside the game.
+            var canvas = document.getElementById('theCanvas');
+            if (!canvas) return;
+            var active = document.activeElement;
+            var playing = active === document.body || active === document.documentElement ||
+                          active === canvas || canvas.contains(active);
+            if (playing && [32, 37, 38, 39, 40].indexOf(event.keyCode) > -1)
                 event.preventDefault();
         });
-        window.addEventListener("wheel", function(event)
-        {
-            // Prevent Mousewheel scrolling the outer page
-            // when running inside an iframe. e.g: itch.io embedding.
-            event.preventDefault();
-        }, { passive: false });
     </script>
 </body>
 
