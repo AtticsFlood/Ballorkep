@@ -4,53 +4,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ballorkep</title>
+
+    <meta name="description"
+          content="Ballorkep - Forging software for 40 years. A collection of software, video games, music and fantasy worlds.">
+
+    <title>Ballorkep - Welcome to the Forge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Crimson+Pro:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
     <style>
+        :root {
+            --background: #14110f;
+            --panel: #211b16;
+            --gold: #d5ae72;
+            --bronze: #967044;
+            --text: #d1c7b8;
+            --muted: #9e9180;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #181c24;
-            color: #eeeeee;
-            max-width: 900px;
-            margin: 80px auto;
-            padding: 20px;
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Crimson Pro", Georgia, serif;
+            font-size: 21px;
+            line-height: 1.6;
+        }
+
+        header {
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(15, 12, 10, 0.25),
+                    rgba(15, 12, 10, 0.45),
+                    #14110f
+                ),
+                url("images/forge.jpg") center / cover no-repeat;
         }
 
         h1 {
-            font-size: 42px;
+            margin: 0;
+            color: var(--gold);
+            font-family: "Cinzel Decorative", Georgia, serif;
+            font-size: clamp(36px, 8vw, 90px);
+            letter-spacing: 0.08em;
+            text-shadow: 0 3px 12px #000;
         }
 
-        a {
-            color: #80bfff;
+        h2, h3 {
+            font-family: "Cinzel", Georgia, serif;
+            color: var(--gold);
         }
 
-        a:hover {
-            color: #ffffff;
+        .tagline {
+            margin: 10px 0;
+            color: #e7c18d;
+            font-size: clamp(22px, 4vw, 32px);
+            font-style: italic;
+            text-shadow: 0 2px 6px #000;
         }
 
-        hr {
-            border: 0;
-            border-top: 1px solid #444444;
-            margin: 30px 0;
+        .disciplines {
+            font-family: "Cinzel", Georgia, serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: #c1ad91;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px 25px 70px;
+            text-align: center;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            max-width: 450px;
+            margin: 35px auto;
+            color: var(--bronze);
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--bronze);
+        }
+
+        .introduction {
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .project {
+            max-width: 700px;
+            margin: 25px auto;
+            padding: 35px;
+            background: linear-gradient(
+                145deg, #292018, #1a1612
+            );
+            border: 1px solid #715332;
+            outline: 1px solid #392b1d;
+            outline-offset: 5px;
+        }
+
+        .project h3 {
+            margin: 12px 0;
+            font-size: 25px;
+        }
+
+        .project-date {
+            color: var(--bronze);
+            font-family: "Cinzel", Georgia, serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            border: 1px solid var(--bronze);
+            background: #38291b;
+            color: var(--gold);
+            font-family: "Cinzel", Georgia, serif;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            background: var(--gold);
+            color: #17110b;
+        }
+
+        .coming-soon {
+            margin-top: 55px;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        footer {
+            padding: 30px 20px;
+            border-top: 1px solid #392b1d;
+            background: #100e0c;
+            color: var(--muted);
+            text-align: center;
+            font-size: 16px;
+        }
+
+        footer p {
+            margin: 4px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                min-height: 360px;
+            }
+
+            .project {
+                padding: 25px 18px;
+            }
+
+            .disciplines {
+                letter-spacing: 1px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <h1>Ballorkep</h1>
+    <header>
+        <h1>Ballorkep</h1>
 
-    <p>Welcome to Ballorkep.com.</p>
-    <p>This website is currently under development.</p>
+        <p class="tagline">
+            Forging software for 40 years
+        </p>
 
-    <hr>
+        <p class="disciplines">
+            Software &middot; Games &middot; Music &middot; Worlds
+        </p>
+    </header>
 
-    <h2>Website Archive</h2>
+    <main>
 
-    <p>
-        <a href="./GoldenEtc/Index.html">Quest for the Golden etc...</a>
-        (1996)
-    </p>
+        <div class="ornament" aria-hidden="true">&#9670;</div>
 
-    <p>A website originally created in 1996.</p>
+        <section class="introduction">
+            <h2>Welcome to the Forge</h2>
+
+            <p>
+                Deep beneath the mountain, ideas are forged
+                into creations.
+            </p>
+
+            <p>
+                Welcome to Ballorkep, my collection of
+                software, video games, music and stories.
+                A place where technology, creativity and
+                imagination come together.
+            </p>
+        </section>
+
+        <div class="ornament" aria-hidden="true">&#9670;</div>
+
+        <section>
+            <h2>From the Archives</h2>
+
+            <article class="project">
+
+                <div class="project-date">
+                    Est. 1996 &middot; Restored 2026
+                </div>
+
+                <h3>Quest for the Golden etc...</h3>
+
+                <p>
+                    A rather silly text adventure from the
+                    early days of the World Wide Web.
+                    Originally created in 1996 and restored
+                    to celebrate its 30th anniversary.
+                </p>
+
+                <a class="button" href="./GoldenEtc/Index.html">
+                    Enter the Adventure
+                </a>
+
+            </article>
+        </section>
+
+        <p class="coming-soon">
+            More creations are currently in the forge...
+        </p>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Derek Mason &middot; Ballorkep</p>
+        <p>Forged beneath the mountain.</p>
+    </footer>
 
 </body>
 </html>
