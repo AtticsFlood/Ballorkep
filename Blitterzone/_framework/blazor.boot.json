@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Blitterzone_Web",
   "resources": {
-    "hash": "sha256-2HygGbtG9Q+w1WdfsmtPE9KggC32uSQLz9xS2cU84RY=",
+    "hash": "sha256-ec0D+UqAJVw0JLOzr/n6qwfC82v3uehmCJxMO/fRUCI=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-0wOprjgbeOwt2ziSnsyoHg42t3CQbOTH3VH2yi+6PZU="
     },
@@ -70,7 +70,7 @@
       "System.Text.Json.wasm": "sha256-xryxuk5OEp1JwvCFd/2UtebrwWMkQbxYHOCYXe3vD6U=",
       "System.Text.RegularExpressions.wasm": "sha256-AHjEEExY936RnwqiGrHM/uxguLoD5C/bT/GmdARimb8=",
       "System.Private.CoreLib.wasm": "sha256-6+Zdv47to7Z22G7N4gHIVfNWqjh0lSOvJGJbmHn0e3Q=",
-      "Blitterzone_Web.wasm": "sha256-y8xHlf8JWzPfyMMh2gjvbIBdTnD8hWvTV8VNmH9DXy4="
+      "Blitterzone_Web.wasm": "sha256-Hqww5qNtZk/xiKpGe8lqt9tAHqHYcH3QDpVMm1lR+xM="
     }
   },
   "cacheBootResources": true,
