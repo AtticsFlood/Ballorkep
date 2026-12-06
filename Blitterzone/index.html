@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blitterzone</title>
+    <base href="./" />
+    <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/app.css" rel="stylesheet" />
+    <link href="Blitterzone_Web.styles.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <header class="site-bar">
+        <a href="../">← Ballorkep</a>
+        <span class="title">Blitterzone</span>
+    </header>
+
+    <div id="game-section">
+        <div id="app">
+            <div id="loading">
+                <div style="text-align:center;">
+                    <div>Loading Blitterzone…</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="docs" id="how-to-play">
+        <h1>How to Play</h1>
+        <p class="lede">
+            Pilot your fighter against alien convoys across nine stages.
+        </p>
+
+        <div class="panel">
+            <h2 style="margin-top:0;">The mission</h2>
+            <p>
+                Destroy alien formations, dodge diving attacks and bullets, and collect
+                <strong>PIXELS</strong>. Between stages, dock with the mothership to buy
+                ship upgrades. Stage 9 is a boss fight — defeat the alien mothership to win.
+            </p>
+        </div>
+
+        <h2>Controls</h2>
+        <ul>
+            <li><strong>A / D</strong> — move horizontally</li>
+            <li><strong>W / S</strong> — move vertically (after Propulsion tier 1)</li>
+            <li><strong>SPACE</strong> — fire / start / confirm (dock buy or Launch Ship / initials)</li>
+            <li><strong>Up / Down</strong> (or W / S) — select dock upgrade row</li>
+            <li><strong>Left / Right</strong> (or A / D) — move initials cursor</li>
+            <li><strong>ENTER</strong> — confirm selected dock row</li>
+        </ul>
+
+        <h2>Tips</h2>
+        <ul>
+            <li>Spend PIXELS at the mothership dock — one purchase per visit, then you auto-launch.</li>
+            <li>Weapons, Shields, and Propulsion each have three progressive tiers.</li>
+            <li>Shields absorb hits (and reflect at tier 3); they restore on respawn and at each new stage.</li>
+            <li>Three lives. Contact with an alien or bullet costs a life unless a shield absorbs it.</li>
+        </ul>
+
+        <h2>Scoring</h2>
+        <ul>
+            <li>Aliens score 10–90 points by type; stage clear awards 100.</li>
+            <li>Boss orbs are worth 25. Victory tallies a mothership bonus, remaining PIXELS, and lives.</li>
+            <li>High scores are saved in this browser.</li>
+        </ul>
+
+        <h2>Windows download</h2>
+        <div class="panel">
+            <p>
+                Prefer a desktop install? Download the Windows edition of Blitterzone (v1.0.0):
+            </p>
+            <p>
+                <a class="home-link"
+                   href="../downloads/BlitterzoneV1.0.0.zip"
+                   download="BlitterzoneV1.0.0.zip">
+                    Download for Windows (.zip)
+                </a>
+            </p>
+            <p>
+                Extract the zip file into a folder, then run <strong>Blitterzone.exe</strong> to play.
+            </p>
+        </div>
+
+        <p>
+            Scroll back up to keep playing, or return to the forge:
+        </p>
+        <a class="home-link" href="../">← Back to Ballorkep</a>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Derek N Mason · Blitterzone</p>
+        <p><a href="../">Ballorkep</a></p>
+    </footer>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">x</a>
+    </div>
+
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <script type="module">
+        import { BrotliDecode } from './js/decode.min.js';
+        window.BrotliDecode = BrotliDecode;
+        var enableBrotliDecompression = false;
+        Blazor.start({
+            loadBootResource: function (type, name, defaultUri, integrity)
+            {
+                if (enableBrotliDecompression === true && type !== 'dotnetjs' && location.hostname !== 'localhost')
+                {
+                    return (async function()
+                    {
+                        const response = await fetch(defaultUri + '.br', { cache: 'no-cache' });
+                        if (!response.ok)
+                            throw new Error(response.statusText);
+                        const originalResponseBuffer = await response.arrayBuffer();
+                        const originalResponseArray = new Int8Array(originalResponseBuffer);
+                        const contentType = (type === 'dotnetwasm')
+                                          ? 'application/wasm'
+                                          : 'application/octet-stream';
+                        const decompressedResponseArray = BrotliDecode(originalResponseArray);
+                        return new Response(decompressedResponseArray,
+                                            { headers: { 'content-type': contentType }
+                                   });
+                    })();
+                }
+            }
+        });
+    </script>
+
+    <script src="_content/nkast.Wasm.JSInterop/js/JSObject.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Window.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Document.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Navigator.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Gamepad.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Dom/js/Media.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.XHR/js/XHR.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Canvas/js/Canvas.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Canvas/js/CanvasGLContext.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.Audio/js/Audio.10.0.3.js"></script>
+    <script src="_content/nkast.Wasm.XR/js/XR.10.0.3.js"></script>
+
+    <script>
+        function tickJS()
+        {
+            window.theInstance.invokeMethod('TickDotNet');
+            window.requestAnimationFrame(tickJS);
+        }
+
+        window.initRenderJS = (instance) =>
+        {
+            window.theInstance = instance;
+
+            var canvas = document.getElementById('theCanvas');
+            var holder = document.getElementById('canvasHolder');
+            var syncCanvasSize = () =>
+            {
+                var w = Math.max(1, holder.clientWidth);
+                var h = Math.max(1, holder.clientHeight);
+                if (canvas.width !== w) canvas.width = w;
+                if (canvas.height !== h) canvas.height = h;
+                canvas.style.width = '100%';
+                canvas.style.height = '100%';
+                canvas.style.transform = '';
+            };
+            syncCanvasSize();
+            // Re-sync after layout settles (fonts/chrome can change holder size on first paint).
+            requestAnimationFrame(syncCanvasSize);
+            setTimeout(syncCanvasSize, 100);
+            setTimeout(syncCanvasSize, 500);
+            window.addEventListener("resize", syncCanvasSize);
+            canvas.addEventListener("contextmenu", e => e.preventDefault());
+
+            window.requestAnimationFrame(tickJS);
+        };
+
+        window.addEventListener("keydown", function(event)
+        {
+            var canvas = document.getElementById('theCanvas');
+            if (!canvas) return;
+            var active = document.activeElement;
+            var playing = active === document.body || active === document.documentElement ||
+                          active === canvas || canvas.contains(active);
+            // Prevent page scroll from game keys (arrows, space, WASD).
+            if (playing && [32, 37, 38, 39, 40, 65, 68, 83, 87].indexOf(event.keyCode) > -1)
+                event.preventDefault();
+        });
+    </script>
+</body>
+
+</html>

@@ -162,6 +162,14 @@
             outline-color: var(--bronze);
         }
 
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
         .button {
             display: inline-block;
             margin-top: 15px;
@@ -173,6 +181,10 @@
             font-size: 14px;
             text-decoration: none;
             transition: background 0.2s, color 0.2s;
+        }
+
+        .button-row .button {
+            margin-top: 0;
         }
 
         .button:hover,
@@ -312,9 +324,16 @@
                     Includes undo, hints, high scores and a choice of card backs.
                 </p>
 
-                <a class="button" href="./PyramidSolitaire/">
-                    Play Pyramid Solitaire
-                </a>
+                <div class="button-row">
+                    <a class="button" href="./PyramidSolitaire/">
+                        Play Pyramid Solitaire
+                    </a>
+                    <a class="button"
+                       href="./downloads/PyramidSolitaireV2.1.2.zip"
+                       download="PyramidSolitaireV2.1.2.zip">
+                        Download for Windows
+                    </a>
+                </div>
 
             </article>
 
@@ -342,9 +361,53 @@
                     high scores and the full campaign of zones.
                 </p>
 
-                <a class="button" href="./TerrainRaider/">
-                    Play Terrain Raider
+                <div class="button-row">
+                    <a class="button" href="./TerrainRaider/">
+                        Play Terrain Raider
+                    </a>
+                    <a class="button"
+                       href="./downloads/TerrainRaiderV1.0.0.zip"
+                       download="TerrainRaiderV1.0.0.zip">
+                        Download for Windows
+                    </a>
+                </div>
+
+            </article>
+
+            <article class="project">
+
+                <div class="project-date">
+                    2026
+                </div>
+
+                <h3>Blitterzone</h3>
+
+                <a class="project-thumb" href="./Blitterzone/">
+                    <img src="images/blitterzone.jpg"
+                         alt="Blitterzone title screen"
+                         width="661" height="397">
                 </a>
+
+                <p>
+                    A retro arcade space shooter — clear alien convoys across
+                    nine stages, collect PIXELS, and upgrade your fighter at the mothership.
+                </p>
+
+                <p>
+                    Playable in the browser with keyboard controls, high scores,
+                    and a stage-9 boss fight.
+                </p>
+
+                <div class="button-row">
+                    <a class="button" href="./Blitterzone/">
+                        Play Blitterzone
+                    </a>
+                    <a class="button"
+                       href="./downloads/BlitterzoneV1.0.0.zip"
+                       download="BlitterzoneV1.0.0.zip">
+                        Download for Windows
+                    </a>
+                </div>
 
             </article>
         </section>
