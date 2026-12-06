@@ -181,6 +181,11 @@ html, body
     letter-spacing: 0.04em;
 }
 
+.docs .panel .home-link
+{
+    margin-top: 0.5rem;
+}
+
 .docs .home-link:hover,
 .docs .home-link:focus-visible
 {
