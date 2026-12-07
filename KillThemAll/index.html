@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Kill Them All! — a gleefully gross top-down chaos sandbox for Windows. Six modes of street mayhem from Ballorkep.">
+    <title>Kill Them All! — Ballorkep</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #14110f;
+            --panel: #211b16;
+            --gold: #d5ae72;
+            --bronze: #967044;
+            --text: #d1c7b8;
+            --muted: #9e9180;
+            --site-bar-height: 3rem;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Crimson Pro", Georgia, serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .site-bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            height: var(--site-bar-height);
+            padding: 0 1.25rem;
+            background: #100e0c;
+            border-bottom: 1px solid #392b1d;
+        }
+
+        .site-bar a {
+            color: var(--gold);
+            text-decoration: none;
+            font-family: "Cinzel", Georgia, serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+        }
+
+        .site-bar a:hover,
+        .site-bar a:focus-visible {
+            color: #e7c18d;
+            text-decoration: underline;
+        }
+
+        .site-bar .title {
+            color: var(--muted);
+            font-family: "Cinzel", Georgia, serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .docs {
+            max-width: 46rem;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        .docs h1,
+        .docs h2 {
+            color: var(--gold);
+            font-family: "Cinzel", Georgia, serif;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .docs h1 {
+            margin: 0 0 0.75rem;
+            font-size: clamp(1.6rem, 4vw, 2rem);
+        }
+
+        .docs h2 {
+            margin: 2rem 0 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .docs .lede {
+            color: var(--muted);
+            font-size: 1.15rem;
+            margin: 0 0 1.5rem;
+        }
+
+        .docs .meta {
+            color: var(--bronze);
+            font-family: "Cinzel", Georgia, serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin: 0 0 0.5rem;
+        }
+
+        .docs ul {
+            padding-left: 1.25rem;
+        }
+
+        .docs li {
+            margin: 0.45rem 0;
+        }
+
+        .docs .panel {
+            margin: 1.25rem 0;
+            padding: 1.25rem 1.35rem;
+            background: linear-gradient(145deg, #292018, #1a1612);
+            border: 1px solid #715332;
+        }
+
+        .docs .panel h2 {
+            margin-top: 0;
+        }
+
+        .docs .panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .screenshots {
+            display: grid;
+            gap: 1.25rem;
+            margin: 1.25rem 0 0;
+        }
+
+        .screenshots figure {
+            margin: 0;
+        }
+
+        .screenshots img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #715332;
+        }
+
+        .screenshots figcaption {
+            margin-top: 0.45rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 0.75rem;
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px solid var(--bronze);
+            font-family: "Cinzel", Georgia, serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        .home-link:hover,
+        .home-link:focus-visible {
+            color: #e7c18d;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 12px 25px;
+            border: 1px solid var(--bronze);
+            background: #38291b;
+            color: var(--gold);
+            font-family: "Cinzel", Georgia, serif;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            background: var(--gold);
+            color: #17110b;
+        }
+
+        .site-footer {
+            padding: 1.5rem 1.25rem 2.5rem;
+            border-top: 1px solid #392b1d;
+            background: #100e0c;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .site-footer p {
+            margin: 0.25rem 0;
+        }
+
+        .site-footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-bar">
+        <a href="../">← Ballorkep</a>
+        <span class="title">Kill Them All!</span>
+    </header>
+
+    <main class="docs">
+        <p class="meta">Est. 2022 &middot; Windows &middot; v0.5.2</p>
+        <h1>Kill Them All!</h1>
+        <p class="lede">
+            A gleefully gross top-down chaos sandbox — you are not a character
+            on the street. You are the god cursor.
+        </p>
+
+        <div class="panel">
+            <h2>About</h2>
+            <p>
+                Point and click across a rainy UK high street — Stardos Restaurant
+                and the dens next door — to smash, panic, or otherwise torment a
+                cast of street weirdos. Blood, mess and bodies invite cockroaches
+                and rats. Six modes cover endless slaughter, timed clone hunts,
+                freeform sandbox tools, Red vs Blue brawls, turd-flinging wars,
+                and a showdown with the Rat King.
+            </p>
+            <p>
+                Windows download only — there is no browser edition.
+            </p>
+        </div>
+
+        <h2>Game modes</h2>
+        <ul>
+            <li>
+                <strong>Kill Them All!</strong> — endless street traffic;
+                click-smash for score. The run ends when someone escapes.
+            </li>
+            <li>
+                <strong>Crazy Naked Clones</strong> — timed levels: wipe the
+                required clones before the clock runs out. Clones and rats score;
+                innocents cost you. Clear them all for
+                <em>OBJECTIVE COMPLETE!</em>, or face <em>OUT OF TIME!</em>
+            </li>
+            <li>
+                <strong>Sandbox Mode</strong> — freeform tools (cleaver, bodily
+                chaos, panic, attack, calm), spawn humans, clones, police, rats
+                and cockroaches, call an ambulance, mop the mess, advance time,
+                clear the room, or apply a tool to everyone with
+                <strong>ALL</strong>.
+            </li>
+            <li>
+                <strong>Battle Simulator</strong> — build Red vs Blue teams from
+                street types, arm them (fist through supermutant), then hit
+                <strong>FIGHT!</strong>
+            </li>
+            <li>
+                <strong>Turd Wars</strong> — the same team-building, but combat
+                is turd-throwing instead of melee loadouts.
+            </li>
+            <li>
+                <strong>Rat King Battle</strong> — scale the Rat King (size and
+                HP; normal or mutant), arm a human side, and throw humanity at
+                the boss.
+            </li>
+        </ul>
+
+        <h2>Controls</h2>
+        <ul>
+            <li>
+                <strong>Left click</strong> on the pavement (not the UI) —
+                creates an impact “crack” and applies the selected tool within
+                range.
+            </li>
+            <li>
+                <strong>Toolbar / setup buttons</strong> — choose tools, spawn
+                NPCs, build teams, or press <strong>FIGHT!</strong>
+                (mode-dependent).
+            </li>
+            <li>
+                <strong>Pause / Menu</strong> — on-screen GUI buttons.
+            </li>
+            <li>
+                <strong>F12</strong> — save a screenshot to the
+                <code>Screens</code> folder.
+            </li>
+        </ul>
+        <p>
+            On Windows the game is primarily mouse and on-screen buttons.
+            Pinch-to-zoom exists for touch devices.
+        </p>
+
+        <h2>Screenshots</h2>
+        <div class="screenshots">
+            <figure>
+                <img src="../images/kill_them_all!.jpg"
+                     alt="Kill Them All! title screen outside Stardos Restaurant"
+                     width="1280" height="720">
+                <figcaption>Title screen — outside Stardos Restaurant.</figcaption>
+            </figure>
+            <figure>
+                <img src="../images/kill_them_all!_2.jpg"
+                     alt="Kill Them All! game mode selection showing all six modes"
+                     width="1280" height="720">
+                <figcaption>Game mode select — all six modes.</figcaption>
+            </figure>
+            <figure>
+                <img src="../images/kill_them_all!_3.jpg"
+                     alt="Battle Simulator mode with Red vs Blue teams outside The Prince Albert"
+                     width="1280" height="720">
+                <figcaption>Battle Simulator — Red vs Blue outside The Prince Albert.</figcaption>
+            </figure>
+        </div>
+
+        <h2>Windows download</h2>
+        <div class="panel">
+            <p>
+                Download the Windows edition of Kill Them All! (v0.5.2):
+            </p>
+            <p>
+                <a class="button"
+                   href="../downloads/Kill%20Them%20All!.zip"
+                   download="Kill Them All!.zip">
+                    Download for Windows (.zip)
+                </a>
+            </p>
+            <p>
+                Extract the zip into a folder, then run
+                <strong>Kill Them All!.exe</strong> to play.
+            </p>
+        </div>
+
+        <p>
+            Return to the forge:
+        </p>
+        <a class="home-link" href="../">← Back to Ballorkep</a>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2022 Derek Mason &middot; Kill Them All!</p>
+        <p><a href="../">Ballorkep</a></p>
+    </footer>
+
+</body>
+</html>
