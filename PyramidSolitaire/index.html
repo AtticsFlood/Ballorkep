@@ -4,23 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pyramid Solitaire — Free Card Game | Ballorkep</title>
-    <meta name="description"
-          content="Play Pyramid Solitaire free in your browser. Clear the pyramid by pairing cards that add up to 13. Undo, hints, high scores, and a choice of card backs.">
-    <link rel="canonical" href="https://ballorkep.com/PyramidSolitaire/">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Ballorkep">
-    <meta property="og:url" content="https://ballorkep.com/PyramidSolitaire/">
-    <meta property="og:title" content="Pyramid Solitaire — Free Card Game | Ballorkep">
-    <meta property="og:description"
-          content="Clear the pyramid by pairing cards that add up to 13. Undo, hints, high scores, and a choice of card backs.">
-    <meta property="og:image" content="https://ballorkep.com/images/pyramid_solitaire.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-
+    <title>Pyramid Solitaire</title>
     <base href="./" />
     <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet" />
     <link href="css/app.css" rel="stylesheet" />
@@ -188,9 +172,41 @@
     <script src="_content/nkast.Wasm.XR/js/XR.10.0.3.js"></script>
 
     <script>
+        function syncCanvasSize()
+        {
+            var canvas = document.getElementById('theCanvas');
+            var holder = document.getElementById('canvasHolder');
+            if (!canvas || !holder)
+                return;
+
+            // Keep the drawing buffer identical to the displayed box. If the
+            // buffer is sized to the full window while CSS places the canvas
+            // below the site bar, mouse hit-tests end up shifted vertically.
+            var width = Math.max(1, holder.clientWidth);
+            var height = Math.max(1, holder.clientHeight);
+            if (canvas.width !== width)
+                canvas.width = width;
+            if (canvas.height !== height)
+                canvas.height = height;
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.transform = '';
+        }
+
         function tickJS()
         {
-            window.theInstance.invokeMethod('TickDotNet');
+            syncCanvasSize();
+
+            var canvas = document.getElementById('theCanvas');
+            var rect = canvas.getBoundingClientRect();
+            // KNI mouse events use clientX/clientY (viewport space). Pass the
+            // canvas rect so C# can convert into buffer / logical playfield space.
+            window.theInstance.invokeMethod(
+                'TickDotNet',
+                rect.left, rect.top,
+                Math.max(rect.width, 1), Math.max(rect.height, 1),
+                canvas.width, canvas.height);
+
             window.requestAnimationFrame(tickJS);
         }
 
@@ -200,16 +216,12 @@
 
             var canvas = document.getElementById('theCanvas');
             var holder = document.getElementById('canvasHolder');
-            var syncCanvasSize = () =>
-            {
-                canvas.width = holder.clientWidth;
-                canvas.height = holder.clientHeight;
-                canvas.style.width = '100%';
-                canvas.style.height = '100%';
-                canvas.style.transform = '';
-            };
             syncCanvasSize();
             window.addEventListener("resize", syncCanvasSize);
+            if (window.ResizeObserver && holder)
+            {
+                new ResizeObserver(syncCanvasSize).observe(holder);
+            }
             canvas.addEventListener("contextmenu", e => e.preventDefault());
             // Do not preventDefault on wheel — the page scrolls to the instructions below.
 
