@@ -191,25 +191,19 @@
             canvas.style.transform = '';
         }
 
-        // Called synchronously from .NET each tick via IJSInProcessRuntime.
-        window.getPyramidCanvasMetrics = function ()
-        {
-            syncCanvasSize();
-            var canvas = document.getElementById('theCanvas');
-            if (!canvas)
-                return [0, 0, 1, 1, 1, 1];
-
-            var rect = canvas.getBoundingClientRect();
-            return [
-                rect.left, rect.top,
-                Math.max(rect.width, 1), Math.max(rect.height, 1),
-                canvas.width, canvas.height
-            ];
-        };
-
         function tickJS()
         {
-            window.theInstance.invokeMethod('TickDotNet');
+            syncCanvasSize();
+
+            var canvas = document.getElementById('theCanvas');
+            var rect = canvas.getBoundingClientRect();
+            // Pass doubles (JS numbers) — float[] JS interop was throwing at runtime.
+            window.theInstance.invokeMethod(
+                'TickDotNet',
+                rect.left, rect.top,
+                Math.max(rect.width, 1), Math.max(rect.height, 1),
+                canvas.width, canvas.height);
+
             window.requestAnimationFrame(tickJS);
         }
 
