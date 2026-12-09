@@ -170,16 +170,25 @@ html, body
 .docs .home-link
 {
     display: inline-block;
-    margin-top: 0.75rem;
+    margin-top: 2rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--bronze);
+    background: #38291b;
     color: var(--gold);
     text-decoration: none;
-    border-bottom: 1px solid var(--bronze);
+    letter-spacing: 0.04em;
+}
+
+.docs .panel .home-link
+{
+    margin-top: 0.5rem;
 }
 
 .docs .home-link:hover,
 .docs .home-link:focus-visible
 {
-    color: #e7c18d;
+    background: var(--gold);
+    color: #17110b;
 }
 
 .site-footer
