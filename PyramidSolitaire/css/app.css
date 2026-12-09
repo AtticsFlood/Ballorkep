@@ -28,8 +28,12 @@ html, body
 
 .site-bar
 {
-    position: sticky;
+    /* Overlay the game instead of pushing the canvas down. KNI mouse events use
+       viewport client coordinates, so a document-flow header shifts hit-testing. */
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 20;
     display: flex;
     align-items: center;
@@ -37,7 +41,7 @@ html, body
     gap: 1rem;
     height: var(--site-bar-height);
     padding: 0 1.25rem;
-    background: #100e0c;
+    background: rgba(16, 14, 12, 0.92);
     border-bottom: 1px solid #392b1d;
 }
 
@@ -69,7 +73,7 @@ html, body
 {
     position: relative;
     width: 100%;
-    height: calc(100dvh - var(--site-bar-height));
+    height: 100dvh;
     min-height: 420px;
     background: #000;
 }

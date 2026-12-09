@@ -179,9 +179,7 @@
             if (!canvas || !holder)
                 return;
 
-            // Keep the drawing buffer identical to the displayed box. If the
-            // buffer is sized to the full window while CSS places the canvas
-            // below the site bar, mouse hit-tests end up shifted vertically.
+            // Keep the drawing buffer identical to the displayed box.
             var width = Math.max(1, holder.clientWidth);
             var height = Math.max(1, holder.clientHeight);
             if (canvas.width !== width)
@@ -193,20 +191,25 @@
             canvas.style.transform = '';
         }
 
-        function tickJS()
+        // Called synchronously from .NET each tick via IJSInProcessRuntime.
+        window.getPyramidCanvasMetrics = function ()
         {
             syncCanvasSize();
-
             var canvas = document.getElementById('theCanvas');
+            if (!canvas)
+                return [0, 0, 1, 1, 1, 1];
+
             var rect = canvas.getBoundingClientRect();
-            // KNI mouse events use clientX/clientY (viewport space). Pass the
-            // canvas rect so C# can convert into buffer / logical playfield space.
-            window.theInstance.invokeMethod(
-                'TickDotNet',
+            return [
                 rect.left, rect.top,
                 Math.max(rect.width, 1), Math.max(rect.height, 1),
-                canvas.width, canvas.height);
+                canvas.width, canvas.height
+            ];
+        };
 
+        function tickJS()
+        {
+            window.theInstance.invokeMethod('TickDotNet');
             window.requestAnimationFrame(tickJS);
         }
 
