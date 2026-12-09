@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ballorkep.com/sitemap.xml
+Sitemap: https://www.ballorkep.com/sitemap.xml
