@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "PyramidSolitaire_Web",
   "resources": {
-    "hash": "sha256-alZzfOLraIDamq3aL8ncYEeL38uHR6iwTCjwdi6/ksY=",
+    "hash": "sha256-ZG3n5eKqfGqgeJz9+AOJnDiB1FKYXQ1yUGXKBlkkEIo=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-0wOprjgbeOwt2ziSnsyoHg42t3CQbOTH3VH2yi+6PZU="
     },
@@ -69,7 +69,7 @@
       "System.Text.Json.wasm": "sha256-9s9/nMutJZfMuPJ/lAVcsBP7NdayR37Jse8QtjBxB5U=",
       "System.Text.RegularExpressions.wasm": "sha256-vF60kZbf21oq+dc1qq3HmRUVWmDaAZ9IND3G5R66B4Q=",
       "System.Private.CoreLib.wasm": "sha256-MZvUSnDcf7822B/ff7MCpeIm/RfyLnNcDaWnYjC4HfQ=",
-      "PyramidSolitaire_Web.wasm": "sha256-U8M/RbzKRzTQz6fGhtg7Y6u/sl8QSGfHgJCYkgQygWQ="
+      "PyramidSolitaire_Web.wasm": "sha256-jS9+yfyYIt1IlLpK1M3BWrN/nY2H3xg9X9yY4VGQWZg="
     }
   },
   "cacheBootResources": true,
