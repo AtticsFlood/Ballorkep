@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -7,18 +6,18 @@
 
     <title>Ballorkep — Games, Software &amp; Worlds from the Forge</title>
     <meta name="description"
-          content="Ballorkep — forging software for 40 years. Play free browser games, download Windows titles, and explore restored classics from Derek Mason.">
+          content="Ballorkep — forging creations for 40 years. Games, music and restored classics from Derek Mason.">
     <link rel="canonical" href="https://ballorkep.com/">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ballorkep">
     <meta property="og:url" content="https://ballorkep.com/">
     <meta property="og:title" content="Ballorkep — Games, Software &amp; Worlds from the Forge">
     <meta property="og:description"
-          content="Forging software for 40 years. Free browser games, Windows downloads, and restored classics.">
+          content="Forging creations for 40 years. Games, music and restored classics.">
     <meta property="og:image" content="https://ballorkep.com/images/forge.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -26,238 +25,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Crimson+Pro:wght@400;500;600&display=swap"
           rel="stylesheet">
-
-    <style>
-        :root {
-            --background: #14110f;
-            --panel: #211b16;
-            --gold: #d5ae72;
-            --bronze: #967044;
-            --text: #d1c7b8;
-            --muted: #9e9180;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: "Crimson Pro", Georgia, serif;
-            font-size: 21px;
-            line-height: 1.6;
-        }
-
-        header {
-            min-height: 650px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 20px;
-            text-align: center;
-
-            background:
-                linear-gradient(
-                    to bottom,
-                    rgba(15, 12, 10, 0.25),
-                    rgba(15, 12, 10, 0.45),
-                    #14110f
-                ),
-                url("images/forge.jpg") center / cover no-repeat;
-        }
-
-        h1 {
-            margin: 0;
-            color: var(--gold);
-            font-family: "Cinzel Decorative", Georgia, serif;
-            font-size: clamp(36px, 8vw, 90px);
-            letter-spacing: 0.08em;
-            text-shadow: 0 3px 12px #000;
-        }
-
-        h2, h3 {
-            font-family: "Cinzel", Georgia, serif;
-            color: var(--gold);
-        }
-
-        .tagline {
-            margin: 10px 0;
-            color: #e7c18d;
-            font-size: clamp(22px, 4vw, 32px);
-            font-style: italic;
-            text-shadow: 0 2px 6px #000;
-        }
-
-        .disciplines {
-            font-family: "Cinzel", Georgia, serif;
-            font-size: 13px;
-            letter-spacing: 3px;
-            color: #c1ad91;
-        }
-
-        main {
-            max-width: 1000px;
-            margin: auto;
-            padding: 20px 25px 70px;
-            text-align: center;
-        }
-
-        .ornament {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            max-width: 450px;
-            margin: 35px auto;
-            color: var(--bronze);
-        }
-
-        .ornament::before,
-        .ornament::after {
-            content: "";
-            height: 1px;
-            flex: 1;
-            background: var(--bronze);
-        }
-
-        .introduction {
-            max-width: 700px;
-            margin: 0 auto 50px;
-        }
-
-        .project {
-            max-width: 700px;
-            margin: 25px auto;
-            padding: 35px;
-            background: linear-gradient(
-                145deg, #292018, #1a1612
-            );
-            border: 1px solid #715332;
-            outline: 1px solid #392b1d;
-            outline-offset: 5px;
-        }
-
-        .project h3 {
-            margin: 12px 0;
-            font-size: 25px;
-        }
-
-        .project-date {
-            color: var(--bronze);
-            font-family: "Cinzel", Georgia, serif;
-            font-size: 12px;
-            letter-spacing: 2px;
-        }
-
-        .project-thumb {
-            display: block;
-            margin: 8px auto 18px;
-            max-width: 420px;
-            border: 1px solid #715332;
-            outline: 1px solid transparent;
-            outline-offset: 3px;
-            transition: outline-color 0.2s, border-color 0.2s;
-        }
-
-        .project-thumb img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .project-thumb:hover,
-        .project-thumb:focus-visible {
-            border-color: var(--gold);
-            outline-color: var(--bronze);
-        }
-
-        .button-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 15px;
-        }
-
-        .button {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 12px 25px;
-            border: 1px solid var(--bronze);
-            background: #38291b;
-            color: var(--gold);
-            font-family: "Cinzel", Georgia, serif;
-            font-size: 14px;
-            text-decoration: none;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .button-row .button {
-            margin-top: 0;
-        }
-
-        .button:hover,
-        .button:focus-visible {
-            background: var(--gold);
-            color: #17110b;
-        }
-
-        .coming-soon {
-            margin-top: 55px;
-            color: var(--muted);
-            font-style: italic;
-        }
-
-        footer {
-            padding: 30px 20px;
-            border-top: 1px solid #392b1d;
-            background: #100e0c;
-            color: var(--muted);
-            text-align: center;
-            font-size: 16px;
-        }
-
-        footer p {
-            margin: 4px;
-        }
-
-        footer a {
-            color: var(--gold);
-            text-decoration: none;
-        }
-
-        footer a:hover,
-        footer a:focus-visible {
-            color: #e7c18d;
-            text-decoration: underline;
-        }
-
-        @media (max-width: 600px) {
-            header {
-                min-height: 360px;
-            }
-
-            .project {
-                padding: 25px 18px;
-            }
-
-            .disciplines {
-                letter-spacing: 1px;
-            }
-        }
-    </style>
+    <link href="css/site.css" rel="stylesheet">
 </head>
 
 <body>
 
-    <header>
+    <header class="hero">
         <h1>Ballorkep</h1>
 
         <p class="tagline">
-            Forging software for 40 years
+            Forging creations for 40 years
         </p>
 
         <p class="disciplines">
@@ -285,206 +62,305 @@
             </p>
         </section>
 
-        <div class="ornament" aria-hidden="true">&#9670;</div>
+        <div class="gate-row" role="tablist" aria-label="Archives">
+            <a class="button gate-tab"
+               role="tab"
+               id="tab-software"
+               href="#software"
+               data-panel="software"
+               aria-controls="software"
+               aria-selected="false">Software</a>
+            <a class="button gate-tab"
+               role="tab"
+               id="tab-music"
+               href="#music"
+               data-panel="music"
+               aria-controls="music"
+               aria-selected="false">Music</a>
+        </div>
 
-        <section>
-            <h2>From the Archives</h2>
+        <div class="archive-panels">
 
-            <article class="project">
+            <section class="archive-panel"
+                     id="software"
+                     role="tabpanel"
+                     aria-labelledby="tab-software"
+                     hidden>
 
-                <div class="project-date">
-                    Est. 1996 &middot; Restored 2026
-                </div>
-
-                <h3>Quest for the Golden etc...</h3>
-
-                <a class="project-thumb" href="./GoldenEtc/">
-                    <img src="images/stupid_adventures.jpg"
-                         alt="Quest for the Golden etc... title screen">
-                </a>
-
-				 <p>
-					Originally released in 1996, <em>Quest for the Golden etc...</em>
-					is a humorous text adventure that affectionately parodies
-					the classics of interactive fiction, including
-					<em>The Hobbit</em>, <em>Zork</em> and
-					<em>The Hitchhiker's Guide to the Galaxy</em>,
-					as well as the conventions of adventure games in general.
-				</p>
-
-				<p>
-					Restored to celebrate its 30th anniversary, this piece of
-					early web gaming history is once again available to play.
-				</p>
-				
-                <a class="button" href="./GoldenEtc/">
-                    Enter the Adventure
-                </a>
-
-            </article>
-
-            <article class="project">
-
-                <div class="project-date">
-                    Est. 2013 &middot; Web Edition 2026
-                </div>
-
-                <h3>Pyramid Solitaire</h3>
-
-                <a class="project-thumb" href="./PyramidSolitaire/">
-                    <img src="images/pyramid_solitaire.jpg"
-                         alt="Pyramid Solitaire title screen"
-                         width="661" height="397">
-                </a>
-
-                <p>
-                    A classic Pyramid Solitaire card game, originally written
-                    for desktop and now playable in the browser.
+                <h2>From the Archives</h2>
+                <p class="page-lede">
+                    Browser playables, Windows downloads, and restored classics —
+                    forged across three decades.
                 </p>
 
-                <p>
-                    Clear the pyramid by pairing cards that add up to 13.
-                    Includes undo, hints, high scores and a choice of card backs.
-                </p>
+                <article class="project">
 
-                <div class="button-row">
-                    <a class="button" href="./PyramidSolitaire/">
-                        Play Pyramid Solitaire
+                    <div class="project-date">
+                        Est. 1996 &middot; Restored 2026
+                    </div>
+
+                    <h3>Quest for the Golden etc...</h3>
+
+                    <a class="project-thumb" href="./GoldenEtc/">
+                        <img src="images/stupid_adventures.jpg"
+                             alt="Quest for the Golden etc... title screen">
                     </a>
-                    <a class="button"
-                       href="https://ballorkep.itch.io/pyramid-solitaire/purchase"
+
+                    <p>
+                        Originally released in 1996, <em>Quest for the Golden etc...</em>
+                        is a humorous text adventure that affectionately parodies
+                        the classics of interactive fiction, including
+                        <em>The Hobbit</em>, <em>Zork</em> and
+                        <em>The Hitchhiker's Guide to the Galaxy</em>,
+                        as well as the conventions of adventure games in general.
+                    </p>
+
+                    <p>
+                        Restored to celebrate its 30th anniversary, this piece of
+                        early web gaming history is once again available to play.
+                    </p>
+
+                    <a class="button" href="./GoldenEtc/"
                        target="_blank" rel="noopener noreferrer">
-                        Download for Windows
+                        Enter the Adventure
                     </a>
-                </div>
 
-            </article>
+                </article>
 
-            <article class="project">
+                <article class="project">
 
-                <div class="project-date">
-                    Est. 2017 &middot; Web Edition 2026
-                </div>
+                    <div class="project-date">
+                        Est. 2013 &middot; Web Edition 2026
+                    </div>
 
-                <h3>Terrain Raider</h3>
+                    <h3>Pyramid Solitaire</h3>
 
-                <a class="project-thumb" href="./TerrainRaider/">
-                    <img src="images/terrain_raider.jpg"
-                         alt="Terrain Raider gameplay"
-                         width="661" height="397">
-                </a>
+                    <a class="project-thumb" href="./PyramidSolitaire/">
+                        <img src="images/pyramid_solitaire.jpg"
+                             alt="Pyramid Solitaire title screen"
+                             width="661" height="397">
+                    </a>
 
-                <p>
-                    A classic arcade side-scroller — invade hostile terrain,
-                    blast rockets and gunships, and see how far you can go.
+                    <p>
+                        A classic Pyramid Solitaire card game, originally written
+                        for desktop and now playable in the browser.
+                    </p>
+
+                    <p>
+                        Clear the pyramid by pairing cards that add up to 13.
+                        Includes undo, hints, high scores and a choice of card backs.
+                    </p>
+
+                    <div class="button-row">
+                        <a class="button" href="./PyramidSolitaire/"
+                           target="_blank" rel="noopener noreferrer">
+                            Play Pyramid Solitaire
+                        </a>
+                        <a class="button"
+                           href="https://ballorkep.itch.io/pyramid-solitaire/purchase"
+                           target="_blank" rel="noopener noreferrer">
+                            Download for Windows
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="project">
+
+                    <div class="project-date">
+                        Est. 2017 &middot; Web Edition 2026
+                    </div>
+
+                    <h3>Terrain Raider</h3>
+
+                    <a class="project-thumb" href="./TerrainRaider/">
+                        <img src="images/terrain_raider.jpg"
+                             alt="Terrain Raider gameplay"
+                             width="661" height="397">
+                    </a>
+
+                    <p>
+                        A classic arcade side-scroller — invade hostile terrain,
+                        blast rockets and gunships, and see how far you can go.
+                    </p>
+
+                    <p>
+                        Now playable in the browser with keyboard controls,
+                        high scores and the full campaign of zones.
+                    </p>
+
+                    <div class="button-row">
+                        <a class="button" href="./TerrainRaider/"
+                           target="_blank" rel="noopener noreferrer">
+                            Play Terrain Raider
+                        </a>
+                        <a class="button"
+                           href="https://ballorkep.itch.io/terrain-raider/purchase"
+                           target="_blank" rel="noopener noreferrer">
+                            Download for Windows
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="project">
+
+                    <div class="project-date">
+                        Est. 2022
+                    </div>
+
+                    <h3>Kill Them All!</h3>
+
+                    <a class="project-thumb" href="./KillThemAll/">
+                        <img src="images/kill_them_all!.jpg"
+                             alt="Kill Them All! title screen"
+                             width="661" height="397">
+                    </a>
+
+                    <p>
+                        <em>Kill Them All!</em> is a gleefully gross top-down chaos
+                        sandbox: smash street crowds with your mouse cursor, stage
+                        Red vs Blue brawls and turd-flinging wars, hunt Crazy Naked
+                        clones, or face the Rat King across seedy city blocks.
+                    </p>
+
+                    <p>
+                        Windows download only — there is no browser edition.
+                        Get it from itch.io (free, or donate if you wish).
+                        The zip is password-protected (password is "<strong>ballorkep</strong>")
+                        so browsers do not false-flag the GameMaker build.
+                    </p>
+
+                    <div class="button-row">
+                        <a class="button" href="./KillThemAll/">
+                            About Kill Them All!
+                        </a>
+                        <a class="button"
+                           href="https://ballorkep.itch.io/kill-them-all/purchase"
+                           target="_blank" rel="noopener noreferrer">
+                            Download for Windows
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="project">
+
+                    <div class="project-date">
+                        2026
+                    </div>
+
+                    <h3>Blitterzone</h3>
+
+                    <a class="project-thumb" href="./Blitterzone/">
+                        <img src="images/blitterzone.jpg"
+                             alt="Blitterzone title screen"
+                             width="661" height="397">
+                    </a>
+
+                    <p>
+                        A retro arcade space shooter — clear alien convoys across
+                        nine stages, collect PIXELS, and upgrade your fighter at the mothership.
+                    </p>
+
+                    <p>
+                        Playable in the browser with keyboard controls, high scores,
+                        and a stage-9 boss fight.
+                    </p>
+
+                    <div class="button-row">
+                        <a class="button" href="./Blitterzone/"
+                           target="_blank" rel="noopener noreferrer">
+                            Play Blitterzone
+                        </a>
+                        <a class="button"
+                           href="https://ballorkep.itch.io/blitterzone/purchase"
+                           target="_blank" rel="noopener noreferrer">
+                            Download for Windows
+                        </a>
+                    </div>
+
+                </article>
+
+                <p class="coming-soon">
+                    More creations are currently in the forge...
                 </p>
 
-                <p>
-                    Now playable in the browser with keyboard controls,
-                    high scores and the full campaign of zones.
+            </section>
+
+            <section class="archive-panel"
+                     id="music"
+                     role="tabpanel"
+                     aria-labelledby="tab-music"
+                     hidden>
+
+                <h2>Music from the Archives</h2>
+                <p class="page-lede">
+                    Two of our bands, decades apart from the games — still part of the forge.
                 </p>
 
-                <div class="button-row">
-                    <a class="button" href="./TerrainRaider/">
-                        Play Terrain Raider
+                <article class="project">
+
+                    <div class="project-date">
+                        1990s &middot; Combat Records
+                    </div>
+
+                    <h3>Euphonic X</h3>
+
+                    <figure class="band-figure">
+                        <a class="project-thumb" href="./euphonicx/">
+                            <img src="images/EuphonicX.jpg"
+                                 alt="Euphonic X — left to right: Derek, Roger, Eddie, Jamie and Bekki">
+                        </a>
+                        <figcaption>
+                            Left to right: Derek (me), Roger, Eddie, Jamie and Bekki.
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                        Our 1990s techno / electronic band — three EPs on
+                        Combat Records, including a white-label third release
+                        digitised from the original vinyls.
+                    </p>
+
+                    <a class="button" href="./euphonicx/">
+                        Enter Euphonic X
                     </a>
-                    <a class="button"
-                       href="https://ballorkep.itch.io/terrain-raider/purchase"
-                       target="_blank" rel="noopener noreferrer">
-                        Download for Windows
+
+                </article>
+
+                <article class="project">
+
+                    <div class="project-date">
+                        1999 &ndash; 2011
+                    </div>
+
+                    <h3>Twisted Pear</h3>
+
+                    <a class="project-thumb" href="./twistedpear/">
+                        <img src="images/pearlogo.jpg"
+                             alt="Twisted Pear logo">
                     </a>
-                </div>
 
-            </article>
+                    <p>
+                        Another of our bands — <em>Peeled</em>, <em>ArxSpace</em>,
+                        <em>Wired</em> and the <em>Warehouse Project</em>.
+                    </p>
 
-            <article class="project">
-
-                <div class="project-date">
-                    Est. 2022
-                </div>
-
-                <h3>Kill Them All!</h3>
-
-                <a class="project-thumb" href="./KillThemAll/">
-                    <img src="images/kill_them_all!.jpg"
-                         alt="Kill Them All! title screen"
-                         width="661" height="397">
-                </a>
-
-                <p>
-                    <em>Kill Them All!</em> is a gleefully gross top-down chaos
-                    sandbox: smash street crowds with your mouse cursor, stage
-                    Red vs Blue brawls and turd-flinging wars, hunt Crazy Naked
-                    clones, or face the Rat King across seedy city blocks.
-                </p>
-
-                <p>
-                    Windows download only — there is no browser edition.
-                    Get it from itch.io (free, or donate if you wish).
-                    The zip is password-protected (password is "<strong>ballorkep</strong>")
-                    so browsers do not false-flag the GameMaker build.
-                </p>
-
-                <div class="button-row">
-                    <a class="button" href="./KillThemAll/">
-                        About Kill Them All!
+                    <a class="button" href="./twistedpear/">
+                        Enter Twisted Pear
                     </a>
-                    <a class="button"
-                       href="https://ballorkep.itch.io/kill-them-all/purchase"
-                       target="_blank" rel="noopener noreferrer">
-                        Download for Windows
-                    </a>
-                </div>
 
-            </article>
+                </article>
 
-            <article class="project">
+            </section>
 
-                <div class="project-date">
-                    2026
-                </div>
-
-                <h3>Blitterzone</h3>
-
-                <a class="project-thumb" href="./Blitterzone/">
-                    <img src="images/blitterzone.jpg"
-                         alt="Blitterzone title screen"
-                         width="661" height="397">
-                </a>
-
-                <p>
-                    A retro arcade space shooter — clear alien convoys across
-                    nine stages, collect PIXELS, and upgrade your fighter at the mothership.
-                </p>
-
-                <p>
-                    Playable in the browser with keyboard controls, high scores,
-                    and a stage-9 boss fight.
-                </p>
-
-                <div class="button-row">
-                    <a class="button" href="./Blitterzone/">
-                        Play Blitterzone
-                    </a>
-                    <a class="button"
-                       href="https://ballorkep.itch.io/blitterzone/purchase"
-                       target="_blank" rel="noopener noreferrer">
-                        Download for Windows
-                    </a>
-                </div>
-
-            </article>
-        </section>
-
-        <p class="coming-soon">
-            More creations are currently in the forge...
-        </p>
-
+        </div>
 
     </main>
 
     <footer>
-		<script type="text/javascript" src="https://counter.websiteout.com/js/7/0/0/0"></script>
+        <script type="text/javascript" src="https://counter.websiteout.com/js/7/0/0/0"></script>
         <p>&copy; 2026 Derek Mason &middot; Ballorkep</p>
         <p>Forged beneath the mountain.</p>
         <p>
@@ -494,6 +370,8 @@
                target="_blank" rel="noopener noreferrer">itch.io</a>
         </p>
     </footer>
+
+    <script src="js/gates.js" defer></script>
 
 </body>
 </html>
