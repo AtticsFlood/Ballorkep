@@ -476,8 +476,12 @@ main {
     gap: 0.35rem 0.65rem;
 }
 
-.track-download,
-.track-youtube {
+a.track-download,
+a.track-download:link,
+a.track-download:visited,
+a.track-youtube,
+a.track-youtube:link,
+a.track-youtube:visited {
     color: var(--gold);
     font-family: "Cinzel", Georgia, serif;
     font-size: 0.75rem;
@@ -486,15 +490,17 @@ main {
     text-transform: uppercase;
 }
 
-.track-download:hover,
-.track-download:focus-visible,
-.track-youtube:hover,
-.track-youtube:focus-visible {
+a.track-download:hover,
+a.track-download:focus-visible,
+a.track-youtube:hover,
+a.track-youtube:focus-visible {
     color: #e7c18d;
     text-decoration: underline;
 }
 
-.ep-youtube {
+a.ep-youtube,
+a.ep-youtube:link,
+a.ep-youtube:visited {
     display: inline-block;
     margin: 0.75rem 0 0.25rem;
     color: var(--gold);
@@ -505,8 +511,8 @@ main {
     text-transform: uppercase;
 }
 
-.ep-youtube:hover,
-.ep-youtube:focus-visible {
+a.ep-youtube:hover,
+a.ep-youtube:focus-visible {
     color: #e7c18d;
     text-decoration: underline;
 }
