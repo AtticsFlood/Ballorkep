@@ -469,7 +469,15 @@ main {
     color: var(--text);
 }
 
-.track-download {
+.track-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.65rem;
+}
+
+.track-download,
+.track-youtube {
     color: var(--gold);
     font-family: "Cinzel", Georgia, serif;
     font-size: 0.75rem;
@@ -479,7 +487,26 @@ main {
 }
 
 .track-download:hover,
-.track-download:focus-visible {
+.track-download:focus-visible,
+.track-youtube:hover,
+.track-youtube:focus-visible {
+    color: #e7c18d;
+    text-decoration: underline;
+}
+
+.ep-youtube {
+    display: inline-block;
+    margin: 0.75rem 0 0.25rem;
+    color: var(--gold);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.ep-youtube:hover,
+.ep-youtube:focus-visible {
     color: #e7c18d;
     text-decoration: underline;
 }
