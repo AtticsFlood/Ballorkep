@@ -150,6 +150,26 @@ main {
     margin: 1rem auto 1.5rem;
 }
 
+.band-figure-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1rem auto 1.5rem;
+    max-width: 900px;
+}
+
+.band-figure-row .band-figure {
+    flex: 1 1 0;
+    margin: 0;
+    max-width: 420px;
+}
+
+.band-figure-row .band-logo {
+    max-width: none;
+}
+
 .band-figure .project-thumb {
     margin: 0 auto 0.65rem;
 }
