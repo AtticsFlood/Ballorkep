@@ -1,0 +1,13 @@
+{
+  "Version": 1,
+  "NewLine": "\r\n",
+  "HeaderHtml": "\u003C!--\r\nStupid Adventures (Quest for the Golden etc.)\r\nCopyright (c) Derek Mason, 1996 - 2026\r\n!--\u003E\r\n\u003Cscript src=\u0022./adventure.js\u0022 defer\u003E\u003C/script\u003E\r\n\u003CHTML\u003E\r\n    \u003CHEAD\u003E\r\n        \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022\u003E\r\n        \u003Cmeta name=\u0022robots\u0022 content=\u0022noindex, follow\u0022\u003E\r\n        \u003CTITLE\u003EStupid Adventures - \u0027Quest for the Golden etc...\u0027\u003C/TITLE\u003E\r\n    \u003C/HEAD\u003E\r\n    \u003CBODY BACKGROUND=\u0022Backgrou.jpg\u0022 BGCOLOR=\u0022#000000\u0022 TEXT=\u0022#F0F0F0\u0022 LINK=\u0022#FFFF00\u0022 VLINK=\u0022#FFFF00\u0022\u003E\r\n        \u003CCENTER\u003E\u003CFONT SIZE=\u002B3\u003E\u003CB\u003EQuest for the Golden etc...\u003C/B\u003E\u003C/FONT\u003E\u003C/CENTER\u003E\r\n        \u003CBR\u003E\r\n        \u003CHR\u003E\r\n        \u003CBR\u003E\r\n        ",
+  "FooterPrefixHtml": "\r\n        \u003CHR\u003E\r\n        \u003CBR\u003E\r\n        ",
+  "FooterHtml": "\u003CA HREF=\u0022page000.html\u0022\u003ERestart the Adventure\u003C/A\u003E",
+  "FooterSuffixHtml": "\r\n        \u003CBR\u003E\u003CBR\u003E\r\n        \u003C/FONT\u003E\r\n    \u003C/BODY\u003E\r\n\u003C/HTML\u003E\r\n",
+  "PageHeaderOverrides": {},
+  "PageFooterOverrides": {
+    "0": "\r\n        \u003CHR\u003E\r\n        \u003CBR\u003E\r\n        \u003CA HREF=\u0022./\u0022\u003EQuit the Adventure\u003C/A\u003E\r\n        \u003CBR\u003E\u003CBR\u003E\r\n        \u003C/FONT\u003E\r\n    \u003C/BODY\u003E\r\n\u003C/HTML\u003E\r\n",
+    "165": "\r\n        \u003CHR\u003E\r\n        \u003CBR\u003E\r\n        \u003CA HREF=\u0022page000.html\u0022\u003ERestart the Adventure\u003C/A\u003E\r\n        \u003CBR\u003E\u003CBR\r\n\u003C/FONT\u003E\r\n    \u003C/BODY\u003E\r\n\u003C/HTML\u003E\r\n"
+  }
+}
